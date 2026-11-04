@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SupaBase</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <div>
+        <form id="create-todo">
+            <input type="text" name="todo" placeholder="ToDo">
+            <select name="priority">
+                <option value="">Choose priority</option>
+                <option value="important">Important</option>
+                <option value="average">Average</option>
+                <option value="dont-care">Do not care</option>
+            </select>
+            <button>+</button>
+        </form>
+        <ul id="todo-list"></ul>
+    </div>
+</body>
+</html>
