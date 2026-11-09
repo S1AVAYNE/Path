@@ -4,6 +4,7 @@ const tableName = "TODO"
 
 const form = document.getElementById("create-todo")
 const listTodo = document.getElementById("todo-list")
+const popup = document.getElementById("popup")
 
 form.addEventListener("submit", (ev) => {
     ev.preventDefault()
@@ -45,6 +46,12 @@ async function fetchData() {
     const todos = await res.json()
     listTodo.innerHTML = ""
     todos.forEach((todoRow) => {
-        listTodo.innerHTML += `<li>${todoRow.todo}, ${todoRow.priority}, ${todoRow.created_at}</li>`
+        listTodo.innerHTML += `<li>${todoRow.todo}, ${todoRow.priority}, ${todoRow.created_at}</li> <button class="todo_edit">Edit</button> <button>Delete</button>`
+    })
+    const editBtn = document.getElementsByClassName("todo_edit")
+    Array.from(editBtn).forEach((btn) => {
+        btn.addEventListener("click", () => {
+            popup.classList.toggle("show")
+        })
     })
 }
