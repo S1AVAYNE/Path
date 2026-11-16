@@ -39,9 +39,26 @@
         </div>
     </header>
     <main>
-        <section id="catalog">
-            <p>CELE MAI BUNE OFERTE</p>
-            <div id="from-js"></div>
+        <section class="apartments">
+            <h1>Available Apartments</h1>
+            <div class="filter-bar">
+                <input type="text" id="searchInput" placeholder="Search by name...">
+                <select id="priceFilter">
+                    <option value="all">All Prices</option>
+                    <option value="low">Under €100,000</option>
+                    <option value="mid">€100,000 - €200,000</option>
+                    <option value="high">Over €200,000</option>
+                </select>
+                <select id="sortFilter">
+                    <option value="default">Sort By</option>
+                    <option value="asc">Price: Low to High</option>
+                    <option value="desc">Price: High to Low</option>
+                </select>
+            </div>
+
+            <div id="apartament" class="apartments-container">
+                <p>Loading apartments...</p>
+            </div>
         </section>
         <section id="banner">
             <div class="info">
@@ -54,6 +71,17 @@
             </div>
         </section>
     </main>
+
+    <div id="apartmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalImages" class="modal-gallery"></div>
+            <p id="modalPrice" class="modal-price"></p>
+            <p id="modalDescription" class="modal-desc"></p>
+        </div>
+    </div>
+
     <footer>
         <img src="assets/images/logo.svg" alt="logo">
         <p>© 2026 Copyright Mirax Imobiliare</p>
