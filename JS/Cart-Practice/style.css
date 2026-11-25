@@ -1,0 +1,9 @@
+#cart {
+    background-color: gray;
+    position: fixed;
+    top: 0;
+    right: 0;
+    margin: 0;
+    width: 400px;
+    height: 100vh;
+}
