@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script defer src="app.js"></script>
+    <link rel="icon" href="assets/icons/icon.webp">
+</head>
+<body>
+    <header class="header">
+        <div class="header-location">
+            <i class="fa-solid fa-location-dot"></i>
+            <select id="citySelect">
+                <option value="">Select a location</option>
+            </select>
+        </div>
+        <p class="header-time"></p>
+    </header>
+    <main>
+        <section class="main-info">
+            <div class="main-info-primary">
+                <h2 class="main-info-primary-h2"></h2>
+                <p class="main-info-primary-p"></p>
+            </div>
+            <div class="main-info-secondary">
+                <div class="main-info-secondary-wind">
+                    <p class="main-info-secondary-wind-p1"></p>
+                    <p class="main-info-secondary-wind-p2"></p>
+                </div>
+                <div class="main-info-secondary-humidity">
+                    <p class="main-info-secondary-humidity-p1"></p>
+                    <p class="main-info-secondary-humidity-p2"></p>
+                </div>
+            </div>
+        </section>
+        <section class="main-select">
+            
+        </section>
+        <section class="main-subinfo"></section>
+    </main>
+</body>
+</html>
