@@ -19,7 +19,11 @@ class TaskScheme(BaseModel):
 class TaskCreateScheme(BaseModel):
     title: str
 
+class TaskUpdateScheme(BaseModel):
+    title: str | None = None
+    completed: bool | None = None
 
+    
 tasks: list[TaskScheme] = []
 
 @app.get("/tasks")
@@ -28,7 +32,18 @@ def read_task() -> list[TaskScheme]:
 
 @app.post("/tasks")
 def create_task(payload: TaskCreateScheme) -> TaskScheme:
-    new_task = TaskScheme(id = str(uuid4), title = payload.title, completed = False)
+    new_task = TaskScheme(id = str(uuid4()), title = payload.title, completed = False)
 
     tasks.append(new_task)
     return new_task
+
+@app.patch("/tasks/{task_id}")
+def update_task(task_id: str, payload: TaskUpdateScheme):
+    for task in tasks:
+        if task.id == task_id:
+            if payload.title:
+                task.title = payload.title
+            if payload.completed is not None:
+                task.completed = payload.completed
+
+            return task
