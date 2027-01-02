@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, status
 from fastapi.middleware.cors import CORSMiddleware
 from uuid import uuid4
 from pydantic import BaseModel
@@ -26,18 +26,18 @@ class TaskUpdateScheme(BaseModel):
     
 tasks: list[TaskScheme] = []
 
-@app.get("/tasks")
+@app.get("/tasks", status_code=status.HTTP_200_OK)
 def read_task() -> list[TaskScheme]:
     return tasks
 
-@app.post("/tasks")
+@app.post("/tasks", status_code=status.HTTP_201_CREATED)
 def create_task(payload: TaskCreateScheme) -> TaskScheme:
     new_task = TaskScheme(id = str(uuid4()), title = payload.title, completed = False)
 
     tasks.append(new_task)
     return new_task
 
-@app.patch("/tasks/{task_id}")
+@app.patch("/tasks/{task_id}", status_code=status.HTTP_200_OK)
 def update_task(task_id: str, payload: TaskUpdateScheme):
     for task in tasks:
         if task.id == task_id:
@@ -45,5 +45,14 @@ def update_task(task_id: str, payload: TaskUpdateScheme):
                 task.title = payload.title
             if payload.completed is not None:
                 task.completed = payload.completed
+
+            return task
+
+
+@app.delete("/tasks/{task_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_task(task_id):
+    for task in tasks:
+        if task.id == task_id:
+            tasks.remove(task)
 
             return task
